@@ -1,0 +1,21 @@
+配置TD短链的功能，可以明确将BI的channel_id 与 TD 的 channel_id 做绑定关系，使得在DSP上创建广告的时候，自动选取BIchannelid对应的TDchannelid的监测链接储备。
+
+具体功能使用介绍和注意事项：
+
+1、BIchannelid，为BI上新建媒体生成的ID，也用于在pdbi查看到媒体名称。
+2、TDchannelid，为TD本身标记每个媒体的id，用户确定对应TD的具体媒体。
+3、BIchannelid 和TDchannelid，存在n:n的关系。
+4、提供新增绑定和更新绑定两个按钮功能。
+5、场景A:每当有新增的BIchannelid（BI加新媒体），可以在DSP新增绑定，将其绑在已有的TDchannelid上。
+6、场景B:极特殊情况，可以点击更新绑定，将当前BIchannelid变更为新的tdid。
+     不建议使用，原则上需要保持一个BIchannelid在数据库中存储的连接为同一个tdchannelid带来的链接，如遇特殊情况需要调整，建议和投放同学商量。
+    【另外：更改后，原有库存不会变化;需要等待库存链接消耗完毕后，才会新去td爬取，所以业务上看，更改绑定不会及时生效，要等到用完库存后才会生效】
+7、每个媒体需要绑定安卓和iOS两次，在BI侧同一个媒体只会有一个ID，在TD可能会有两个，所以有的时候可能1个BIchannelid，在iOS和安卓上对应2个TDid。
+8、极个别的 百度***的BIchannelid,分别对应2个IOS和2个安卓，因为OCPC和CPC的连接，在TD上是两条，但是在BI是一个。【建议保持不动，需要动的时候另议】
+9、BI新增的媒体，等10分钟左右绑定页面就会有了。
+10、绑定后，常规30分钟左右【爬虫去TD爬取的时间】，就可以在DSP创建广告了。
+11、绑定的时候不用区分游戏，绑定任何一个新媒体，所有游戏都会去TD爬取。
+
+
+
+ps:TD每天也会新增媒体，或者修改channelid，所以程序每天会自动更新所有TDchannelId,如果哪天看到tdchannelid有变化,是正常现象.  
